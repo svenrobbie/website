@@ -1,0 +1,11 @@
+# Security contact for c14h19no2.nl (RFC 9116).
+# Found a vulnerability in this site or one of my projects? Please report it
+# privately to the contact below before disclosing it publicly.
+
+Contact: mailto:contact@c14h19no2.nl
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, nl
+Canonical: https://c14h19no2.nl/.well-known/security.txt
+
+# Uncomment once pgp-key.txt is published (see README.md):
+# Encryption: https://c14h19no2.nl/pgp-key.txt
