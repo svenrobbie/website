@@ -8,4 +8,4 @@ Preferred-Languages: en, nl
 Canonical: https://c14h19no2.nl/.well-known/security.txt
 
 # Uncomment once pgp-key.txt is published (see README.md):
-# Encryption: https://c14h19no2.nl/pgp-key.txt
+Encryption: https://c14h19no2.nl/pgp-key.acs
