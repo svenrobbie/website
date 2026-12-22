@@ -77,7 +77,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 
 /* document picker */
 .docs{padding-top:0}
-.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.picker{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:16px}
 .card{--mx:50%;--my:50%;position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:26px;display:flex;flex-direction:column;gap:12px;overflow:hidden;text-align:left;cursor:pointer;transition:border-color .4s,background .4s,transform .6s var(--ease);isolation:isolate}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx) var(--my),var(--acc-s),transparent 60%);opacity:0;transition:opacity .4s}
 .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--mx) var(--my),var(--acc),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -94,11 +94,12 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
 .pill{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:7px}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--org)}
+.pill.live::before{background:var(--ok)}
 .tags i{font:normal 12px var(--mono);color:var(--mute);padding:3px 9px;border:1px solid var(--line);border-radius:6px}
 @media(max-width:900px){.picker{grid-template-columns:minmax(0,1fr)}.card .ico{display:none}.card{padding:22px 22px 20px}.go{top:20px;right:20px}}
 
 /* document panel */
-.panel{position:relative;margin-top:16px;border:1px solid var(--line2);border-radius:20px;background:color-mix(in srgb,var(--card) 82%,transparent);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.panel{position:relative;margin-top:16px;border:1px solid var(--line2);border-radius:20px;background:color-mix(in srgb,var(--card) 82%,transparent);overflow:clip;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
 .panel>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--mute)}
 .panel>header b{color:var(--ink);font-weight:500}
 .panel>header .r{margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -122,7 +123,41 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .side dl{margin:0;display:grid;gap:12px}
 .side dt{font-size:12px;color:var(--faint)}
 .side dd{margin:2px 0 0;color:var(--ink)}
-.side dd.warn{color:var(--org)}
+.side dd.warn{color:var(--org)}.side dd.ok{color:var(--ok)}
+.side .src{font:12px var(--mono);color:var(--acc);overflow-wrap:anywhere}.side .src:hover{text-decoration:underline}
+.toc{display:grid;gap:2px;position:sticky;top:96px}
+.toc:empty{display:none}
+.toc a{display:block;padding:6px 10px;margin-left:-10px;border-radius:8px;color:var(--mute);font-size:13.5px;line-height:1.4;border-left:1px solid var(--line);transition:color .2s,background .2s,border-color .2s}
+.toc a:hover{color:var(--ink);background:var(--acc-s);border-color:var(--acc)}
+/* rendered Markdown */
+.prose{margin-top:36px;color:var(--mute);font-size:16.5px;line-height:1.75;max-width:72ch}
+.prose>*+*{margin-top:16px}
+.prose h2,.prose h3,.prose h4,.prose h5{color:var(--ink);scroll-margin-top:96px}
+.prose h2{font-size:clamp(22px,2.4vw,27px);margin-top:48px;padding-top:28px;border-top:1px solid var(--line);letter-spacing:-.02em;line-height:1.2}
+.prose>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.prose h3{font-size:19px;margin-top:32px}
+.prose h4,.prose h5{font:600 15px var(--sans);margin-top:24px;letter-spacing:0}
+.prose strong{color:var(--ink);font-weight:600}
+.prose a{color:var(--acc);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--acc)}
+.prose code{font:.88em var(--mono);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.prose pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto}
+.prose pre code{background:none;border:0;padding:0;font-size:13px}
+.prose ul,.prose ol{padding-left:0;list-style:none;display:grid;gap:8px}
+.prose ul ul,.prose ol ol,.prose ul ol,.prose ol ul{margin-top:8px;padding-left:24px}
+.prose ul>li{position:relative;padding-left:26px}
+.prose ul>li::before{content:"";position:absolute;left:0;top:.85em;width:14px;height:1px;background:var(--acc)}
+.prose ol{counter-reset:n}
+.prose ol>li{position:relative;padding-left:34px;counter-increment:n}
+.prose ol>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:.15em;font:12px var(--mono);color:var(--acc)}
+.prose blockquote{margin:0;padding:16px 20px;border-left:2px solid var(--acc);background:var(--acc-s);border-radius:0 12px 12px 0;color:var(--ink)}
+.prose blockquote>*+*{margin-top:10px}
+.prose hr{border:0;height:1px;background:var(--line);margin:36px 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.prose table{width:100%;border-collapse:collapse;font-size:14.5px}
+.prose th{text-align:left;font:500 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.04em;background:var(--bg2)}
+.prose th,.prose td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose tr:last-child td{border-bottom:0}
 .side .note{color:var(--mute);font-size:13px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
 .js .swap{animation:swap .6s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -174,9 +209,7 @@ footer.f .wm{height:16px;width:auto;color:var(--mute)}
 <nav class="nav" id="nav">
   <div class="wrap">
     <a href="../" class="brand" aria-label="C14H19NO2 home"><svg class="fav" aria-hidden="true"><use href="#fav"/></svg><svg class="wm" viewBox="0 0 446 130" aria-hidden="true"><use href="#wm"/></svg></a>
-    <div class="links" id="links">
-      <a href="#privacy" data-doc="privacy">Privacy</a><a href="#terms" data-doc="terms">Terms</a><a href="#security" data-doc="security">Security</a>
-    </div>
+    <div class="links" id="links"></div>
     <a class="btn back" href="../"><svg class="i"><use href="#back"/></svg>Portfolio</a>
   </div>
   <div class="prog" id="prog"></div>
@@ -186,70 +219,42 @@ footer.f .wm{height:16px;width:auto;color:var(--mute)}
 <section class="hero" id="hero">
   <div class="glow" id="glow"></div>
   <div class="wrap">
-    <div class="status rv"><span class="dot warm"></span>Documents in preparation</div>
+    <div class="status rv"><span class="dot warm" id="hero-dot"></span><span id="hero-status">Documents in preparation</span></div>
     <h1 id="h1">Privacy &amp; Legal.</h1>
     <p class="lead rv" style="--d:.45s">Documentation governing the use of privately operated services and infrastructure. Select a document to view its current draft.</p>
     <div class="facts rv" style="--d:.6s">
       <span><svg class="i"><use href="#server"/></svg>Personal infrastructure</span>
-      <span><svg class="i"><use href="#doc"/></svg>3 documents</span>
-      <span><svg class="i"><use href="#pen"/></svg>Version 0.1 · Draft</span>
+      <span><svg class="i"><use href="#doc"/></svg><span id="fact-count">Documents</span></span>
+      <span id="fact-updated-wrap"><svg class="i"><use href="#pen"/></svg><span id="fact-updated">Drafts</span></span>
     </div>
   </div>
 </section>
 
 <section class="docs" id="docs">
   <div class="wrap">
-    <div class="picker" role="tablist" aria-label="Legal documents">
-      <button class="card rv" id="tab-privacy" role="tab" aria-selected="true" aria-controls="doc-panel" tabindex="0" data-doc="privacy">
-        <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
-        <span class="ico" aria-hidden="true"><svg class="i"><use href="#eye"/></svg></span>
-        <span class="num">01 / Privacy</span>
-        <h3>Privacy Policy</h3>
-        <p>Data and privacy rights</p>
-        <span class="meta"><span class="pill">Draft</span><span class="tags"><i>v0.1</i></span></span>
-      </button>
-      <button class="card rv" style="--d:.08s" id="tab-terms" role="tab" aria-selected="false" aria-controls="doc-panel" tabindex="-1" data-doc="terms">
-        <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
-        <span class="ico" aria-hidden="true"><svg class="i"><use href="#doc"/></svg></span>
-        <span class="num">02 / Terms</span>
-        <h3>Terms of Service</h3>
-        <p>Rules and account access</p>
-        <span class="meta"><span class="pill">Draft</span><span class="tags"><i>v0.1</i></span></span>
-      </button>
-      <button class="card rv" style="--d:.16s" id="tab-security" role="tab" aria-selected="false" aria-controls="doc-panel" tabindex="-1" data-doc="security">
-        <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
-        <span class="ico" aria-hidden="true"><svg class="i"><use href="#shield"/></svg></span>
-        <span class="num">03 / Security</span>
-        <h3>Security &amp; Data Retention</h3>
-        <p>Controls, logs and backups</p>
-        <span class="meta"><span class="pill">Draft</span><span class="tags"><i>v0.1</i></span></span>
-      </button>
-    </div>
+    <div class="picker" id="picker" role="tablist" aria-label="Legal documents"></div>
 
-    <article class="panel rv" id="doc-panel" role="tabpanel" aria-labelledby="tab-privacy" tabindex="0">
-      <header><span class="lights"><i></i><i></i><i></i></span><b>legal</b><span class="path">&nbsp;/ <span id="doc-file">privacy-policy.md</span></span><span class="r"><span class="dot warm"></span>draft</span></header>
+    <article class="panel rv" id="doc-panel" role="tabpanel" tabindex="0">
+      <header><span class="lights"><i></i><i></i><i></i></span><b>legal</b><span class="path">&nbsp;/ <span id="doc-file"></span></span><span class="r"><span class="dot" id="doc-dot"></span><span id="doc-state"></span></span></header>
       <div class="page">
         <div class="body" id="doc-body">
-          <span class="kicker" id="doc-kicker">01 / Privacy</span>
-          <h2 id="doc-title">Privacy Policy</h2>
-          <div class="ver"><span id="doc-version">Version 0.1 · Draft</span><span>Content to be confirmed</span></div>
-          <div class="notice">
-            <span class="ico" aria-hidden="true"><svg class="i"><use href="#pen"/></svg></span>
-            <div><b>This document is being prepared.</b><p>The policy will be written after the services, data practices and user rights have been reviewed. No operational or legal claims are made by this placeholder.</p></div>
-          </div>
-          <div class="skel" aria-hidden="true"><i class="h"></i><i></i><i style="width:92%"></i><i style="width:76%"></i><i class="h" style="width:30%"></i><i></i><i style="width:84%"></i></div>
+          <span class="kicker" id="doc-kicker"></span>
+          <h2 id="doc-title"></h2>
+          <div class="ver" id="doc-ver"></div>
+          <div id="doc-content"></div>
         </div>
         <aside class="side" aria-label="Document details">
           <div>
             <h3>Details</h3>
             <dl>
-              <div><dt>Document</dt><dd id="doc-name">Privacy Policy</dd></div>
-              <div><dt>Version</dt><dd>0.1</dd></div>
-              <div><dt>Status</dt><dd class="warn">Draft</dd></div>
-              <div><dt>Applies to</dt><dd>Personal infrastructure</dd></div>
+              <div><dt>Version</dt><dd id="d-version"></dd></div>
+              <div><dt>Status</dt><dd id="d-status"></dd></div>
+              <div><dt>Last updated</dt><dd id="d-updated"></dd></div>
+              <div><dt>Source</dt><dd><a class="src" id="d-src" href="#"></a></dd></div>
             </dl>
           </div>
-          <p class="note">Drafts will be dated when reviewed and published.</p>
+          <nav class="toc" id="doc-toc" aria-label="On this page"></nav>
+          <p class="note" id="d-note"></p>
         </aside>
       </div>
     </article>
@@ -287,19 +292,53 @@ document.documentElement.classList.add('js');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#yr').textContent=new Date().getFullYear();
 
-/* ---------- documents ---------- */
-const docs={
- privacy:{n:'01 / Privacy',title:'Privacy Policy',file:'privacy-policy.md',version:'Version 0.1 · Draft'},
- terms:{n:'02 / Terms',title:'Terms of Service',file:'terms-of-service.md',version:'Version 0.1 · Draft'},
- security:{n:'03 / Security',title:'Security & Data Retention Policy',file:'security-and-retention.md',version:'Version 0.1 · Draft'}
-};
+/* ---------- documents (baked in from legal/*.md by scripts/build-legal.mjs) ---------- */
+const LEGAL=/*legal*/{"built":"2026-12-22T10:14:53.323Z","docs":[{"id":"privacy","file":"privacy-policy.md","title":"Privacy Policy","label":"Privacy","summary":"Data and privacy rights","version":"0.1","status":"draft","updated":"2026-12-22","order":1,"html":"","toc":[]},{"id":"terms","file":"terms-of-service.md","title":"Terms of Service","label":"Terms","summary":"Rules and account access","version":"0.1","status":"draft","updated":"2026-12-22","order":2,"html":"","toc":[]},{"id":"security","file":"security-and-retention.md","title":"Security & Data Retention Policy","label":"Security","summary":"Controls, logs and backups","version":"0.1","status":"draft","updated":"2026-12-22","order":3,"html":"","toc":[]}]}/*/legal*/;
+const docs=Object.fromEntries(LEGAL.docs.map(d=>[d.id,d]));
+const ICON={privacy:'eye',terms:'doc',security:'shield'};
+const pad=n=>String(n).padStart(2,'0');
+const fmt=iso=>iso?new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+const isPub=d=>d.status==='published';
+const stateLabel=d=>isPub(d)?'Published':'Draft';
+
+$('#links').innerHTML=LEGAL.docs.map(d=>`<a href="#${d.id}" data-doc="${d.id}">${esc(d.label)}</a>`).join('');
+$('#picker').innerHTML=LEGAL.docs.map((d,k)=>`
+<button class="card rv" style="--d:${k*.08}s" id="tab-${d.id}" role="tab" aria-selected="false" aria-controls="doc-panel" tabindex="-1" data-doc="${d.id}">
+ <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg class="i"><use href="#${ICON[d.id]||'doc'}"/></svg></span>
+ <span class="num">${pad(k+1)} / ${esc(d.label)}</span>
+ <h3>${esc(d.title)}</h3>
+ ${d.summary?`<p>${esc(d.summary)}</p>`:''}
+ <span class="meta"><span class="pill${isPub(d)?' live':''}">${stateLabel(d)}</span><span class="tags"><i>v${esc(d.version)}</i></span></span>
+</button>`).join('');
+$('#picker').style.setProperty('--cols',Math.min(3,LEGAL.docs.length)||1);
+
+const allPub=LEGAL.docs.length&&LEGAL.docs.every(isPub),somePub=LEGAL.docs.some(isPub);
+$('#hero-status').textContent=allPub?'All documents published':somePub?'Partly published, partly in preparation':'Documents in preparation';
+$('#hero-dot').classList.toggle('warm',!allPub);
+$('#fact-count').textContent=LEGAL.docs.length===1?'1 document':`${LEGAL.docs.length} documents`;
+const latest=LEGAL.docs.map(d=>d.updated).filter(Boolean).sort().pop();
+if(latest)$('#fact-updated').textContent='Last updated '+fmt(latest);else $('#fact-updated-wrap').remove();
+
+const NOTICE=`<div class="notice"><span class="ico" aria-hidden="true"><svg class="i"><use href="#pen"/></svg></span><div><b>This document is being prepared.</b><p>It will be written after the services, data practices and user rights have been reviewed. No operational or legal claims are made by this placeholder.</p></div></div>
+<div class="skel" aria-hidden="true"><i class="h"></i><i></i><i style="width:92%"></i><i style="width:76%"></i><i class="h" style="width:30%"></i><i></i><i style="width:84%"></i></div>`;
+
 const tabs=$$('[role=tab]'),panel=$('#doc-panel'),body=$('#doc-body'),navLinks=$$('#links a');
 function select(id,{focus=false,animate=true}={}){
- const d=docs[id];if(!d)return;
+ const d=docs[id];if(!d)return;const k=LEGAL.docs.indexOf(d);
  tabs.forEach(t=>{const on=t.dataset.doc===id;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
  navLinks.forEach(a=>a.classList.toggle('act',a.dataset.doc===id));
  panel.setAttribute('aria-labelledby','tab-'+id);
- $('#doc-kicker').textContent=d.n;$('#doc-title').textContent=d.title;$('#doc-version').textContent=d.version;$('#doc-file').textContent=d.file;$('#doc-name').textContent=d.title;
+ $('#doc-file').textContent=d.file;$('#doc-state').textContent=stateLabel(d).toLowerCase();$('#doc-dot').classList.toggle('warm',!isPub(d));
+ $('#doc-kicker').textContent=`${pad(k+1)} / ${d.label}`;$('#doc-title').textContent=d.title;
+ $('#doc-ver').innerHTML=[`Version ${esc(d.version)}`,stateLabel(d),d.updated?(isPub(d)?'Effective ':'Updated ')+fmt(d.updated):''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+ $('#doc-content').innerHTML=d.html?`<div class="prose">${d.html}</div>`:NOTICE;
+ $('#d-version').textContent=d.version;
+ $('#d-status').textContent=stateLabel(d);$('#d-status').className=isPub(d)?'ok':'warn';
+ $('#d-updated').textContent=fmt(d.updated)||'Not dated yet';
+ const src=$('#d-src');src.href=d.file;src.textContent=d.file;
+ $('#doc-toc').innerHTML=d.toc.length>1?`<h3>On this page</h3>${d.toc.map(t=>`<a href="#${t.id}" data-h="${t.id}">${esc(t.text)}</a>`).join('')}`:'';
+ $('#d-note').textContent=isPub(d)?'Changes are published here with a new version number and date.':'Drafts will be dated when reviewed and published.';
  if(animate&&!RM){body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap')}
  history.replaceState(null,'','#'+id)}
 tabs.forEach(t=>{
@@ -308,10 +347,11 @@ tabs.forEach(t=>{
   if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;
   e.preventDefault();select(tabs[n].dataset.doc,{focus:true})})});
 navLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();select(a.dataset.doc);$('#docs').scrollIntoView({behavior:RM?'auto':'smooth'})}));
+// "On this page" links scroll to a heading but keep the document's own link (#privacy) in the address bar.
+$('#doc-toc').addEventListener('click',e=>{const a=e.target.closest('a[data-h]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.h);if(h)h.scrollIntoView({behavior:RM?'auto':'smooth'})});
 const initial=location.hash.slice(1);
-select(docs[initial]?initial:'privacy',{animate:false});
+if(LEGAL.docs.length)select(docs[initial]?initial:LEGAL.docs[0].id,{animate:false});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(docs[h])select(h)});
-
 /* ---------- headline split ---------- */
 const h1=$('#h1');
 h1.setAttribute('aria-label',h1.textContent);
