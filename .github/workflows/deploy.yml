@@ -37,6 +37,7 @@ jobs:
         run: |
           mkdir -p public/.well-known
           cp index.html favicon.svg public/
+          cp -R legal public/legal
           [ -f CNAME ] && cp CNAME public/ || true
           cp .well-known/security.txt public/.well-known/
           [ -f pgp-key.txt ] && cp pgp-key.txt public/ || true
