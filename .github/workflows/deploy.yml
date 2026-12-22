@@ -1,4 +1,4 @@
-# Rebuilds the GitHub stats and deploys the site to GitHub Pages:
+# Rebuilds the GitHub stats and legal documents, and deploys the site to GitHub Pages:
 # on every push to main, once a day, and on demand.
 name: Build and deploy
 
@@ -33,6 +33,8 @@ jobs:
         run: node scripts/build-github.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Bake the legal documents into legal/index.html
+        run: node scripts/build-legal.mjs
       - name: Collect the public files
         run: |
           mkdir -p public/.well-known
